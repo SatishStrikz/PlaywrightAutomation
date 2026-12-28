@@ -16,3 +16,4 @@ test('LocateMultipleElemets',async({page})=>{
     }
 
 })
+//java -jar "$HOME\Downloads\jenkins.war" --httpPort=8080
