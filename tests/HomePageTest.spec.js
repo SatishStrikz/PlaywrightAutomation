@@ -14,5 +14,13 @@ test('HomePage', async ({ page }) => {
 
   await expect(page).toHaveTitle('STORE');
   await expect(page).toHaveURL('https://demoblaze.com/');
-  page.close;
+  
 });
+
+
+test('Click the Phones',async ({page})=>{
+  
+  page.locator('body > div:nth-child(6) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > a:nth-child(2)').click;
+  page.close;
+
+})
