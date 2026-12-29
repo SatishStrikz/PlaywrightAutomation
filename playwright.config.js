@@ -38,9 +38,16 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-    {
+        {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        browserName: 'chromium',
+        viewport: process.env.CI ? { width: 1920, height: 1080 } : null,
+        launchOptions: {
+          args: ['--start-maximized'],
+          // slowMo: 2000,
+        },
+      },
     },
 
     {
