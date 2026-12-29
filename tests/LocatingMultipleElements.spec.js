@@ -17,3 +17,4 @@ test('LocateMultipleElemets',async({page})=>{
 
 })
 //java -jar "$HOME\Downloads\jenkins.war" --httpPort=8080
+//npx playwright show-report "$HOME\.jenkins\workspace\PlaywrightAutomation\playwright-report"
