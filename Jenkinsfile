@@ -24,6 +24,12 @@ pipeline {
     post {
         always {
             archiveArtifacts artifacts: 'playwright-report/**', allowEmptyArchive: true
+            emailext(
+                to: 'your-ethereal-username@ethereal.email',
+                subject: "${env.JOB_NAME} #${env.BUILD_NUMBER}: ${currentBuild.currentResult}",
+                body: "Build result: ${currentBuild.currentResult}\nBuild link: ${env.BUILD_URL}",
+                attachmentsPattern: 'playwright-report/index.html'
+            )
         }
     }
 }
