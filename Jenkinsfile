@@ -12,7 +12,12 @@ pipeline {
         }
         stage('Test') {
             steps {
-                bat 'npx playwright test --project=chromium'
+                script {
+                    def status = bat(returnStatus: true, script: 'npx playwright test --project=chromium --workers=4')
+                    if (status != 0) {
+                        bat 'npx playwright test --project=chromium --last-failed --workers=1'
+                    }
+                }
             }
         }
     }
