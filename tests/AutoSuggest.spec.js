@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+test.use({ headless: false });   // redBus appears to block headless browsers
+
 //To get the xpath of AutoSuggestive dropdowns we need to do CTR+Shift+P and typr rendering
 //Scroll down inside that Rendering panel (below "Paint flashing"). Drag its top edge up if it's too small.
 //Tick Emulate a focused page.
